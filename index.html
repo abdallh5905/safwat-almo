@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفوة المعتمرين</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fixed Contact Icons -->
+    <div class="fixed-contact">
+        <a href="https://wa.me/+966540595817" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+966540595817" class="call-btn">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand" style="display:flex; align-items:center; gap:12px;">
+                    <img src="images/logo.png" alt="صفوة المعتمرين" style="height:50px; width:auto; display:block;">
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#buses">الباصات</a></li>
+                    <li><a href="#trips">الرحلات</a></li>
+                    <li><a href="#hotels">الفنادق</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                    <li class="mobile-actions">
+                        <a href="tel:+966540595817" class="mobile-action-btn call">
+                            <i class="fas fa-phone"></i> اتصل الآن
+                        </a>
+                        <a href="https://wa.me/+966540595817" class="mobile-action-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i> واتساب
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="images/hero-bg.jpg" alt="خلفية">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>رحلات عمرة من الرياض</h1>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <i class="fas fa-bus"></i>
+                    <span>باصات حديثة ومريحة</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-hotel"></i>
+                    <span>فنادق جميع المستويات</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-star"></i>
+                    <span>خدمات احترافية بجودة عالية</span>
+                </div>
+            </div>
+        </div>
+        <!-- Booking Form -->
+        <div class="booking-strip">
+            <div class="strip-header">
+                <div class="strip-icon-wrapper">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div>
+                    <h3 class="strip-title">احجز رحلتك الآن</h3>
+                    <p class="strip-subtitle">سجّل بياناتك وسنتواصل معك فوراً</p>
+                </div>
+            </div>
+            <form id="bookingForm" class="strip-form">
+                <!-- عدد الأفراد -->
+                <div class="strip-field">
+                    <label class="strip-label">
+                        <i class="fas fa-users"></i>
+                        عدد الأفراد
+                    </label>
+                    <div class="counter-wrapper">
+                        <button type="button" class="counter-btn minus" id="decreaseBtn">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div class="counter-display">
+                            <span class="counter-value" id="counterValue">1</span>
+                            <span class="counter-label">شخص</span>
+                        </div>
+                        <button type="button" class="counter-btn plus" id="increaseBtn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" id="numPeople" min="1" max="50" value="1" required>
+                </div>
+                <!-- تاريخ المغادرة -->
+                <div class="strip-field">
+                    <label class="strip-label">
+                        <i class="fas fa-calendar-alt"></i>
+                        تاريخ المغادرة
+                    </label>
+                    <div class="date-wrapper">
+                        <input type="date" id="travelDate" required>
+                    </div>
+                </div>
+                <!-- نوع الرحلة -->
+                <div class="strip-field">
+                    <label class="strip-label">
+                        <i class="fas fa-bus"></i>
+                        نوع الرحلة
+                    </label>
+                    <div class="trip-type-wrapper">
+                        <label class="trip-option economy">
+                            <input type="radio" name="tripType" value="اقتصادية" required>
+                            <div class="trip-option-inner">
+                                <i class="fas fa-bus"></i>
+                                <span>اقتصادية</span>
+                            </div>
+                        </label>
+                        <label class="trip-option vip">
+                            <input type="radio" name="tripType" value="مميزة">
+                            <div class="trip-option-inner">
+                                <i class="fas fa-crown"></i>
+                                <span>مميزة</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <!-- زر الحجز -->
+                <div class="strip-field strip-submit-field">
+                    <button type="submit" class="strip-submit">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>أرسل الحجز</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار صفوة المعتمرين؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>أسعار مميزة</h3>
+                    <p>أفضل الأسعار في السوق مع جودة عالية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>فنادق متعددة</h3>
+                    <p>خيارات متنوعة من الفنادق لتناسب جميع الميزانيات</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>باصات حديثة</h3>
+                    <p>أسطول حديث ومريح لضمان رحلة آمنة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>مواعيد يومية</h3>
+                    <p>رحلات يومية منتظمة لضمان راحتكم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Reviews Section -->
+    <section class="location-reviews">
+        <div class="container">
+            <h2 class="section-title">موقعنا وتقييمات العملاء</h2>
+            <div class="location-grid">
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.8476!2d39.4977!3d21.3891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDIzJzIxLjAiTiAzOcKwMjknNTEuOCJF!5e0!3m2!1sar!2ssa!4v1234567890" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 16px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a href="https://maps.app.goo.gl/1ZpPVtdSEBkmPpSaA" target="_blank" class="map-link">
+                        <i class="fas fa-map-marker-alt"></i> افتح في خرائط جوجل
+                    </a>
+                </div>
+                <div class="reviews-summary">
+                    <div class="rating-big">
+                        <span class="rating-number">4.8</span>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">+120 تقييم على خرائط جوجل</span>
+                    </div>
+                    <div class="rating-bars">
+                        <div class="bar-row">
+                            <span>5 نجوم</span>
+                            <div class="bar"><div class="bar-fill" style="width: 85%"></div></div>
+                            <span>85%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span>4 نجوم</span>
+                            <div class="bar"><div class="bar-fill" style="width: 10%"></div></div>
+                            <span>10%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span>3 نجوم</span>
+                            <div class="bar"><div class="bar-fill" style="width: 3%"></div></div>
+                            <span>3%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span>نجمتان</span>
+                            <div class="bar"><div class="bar-fill" style="width: 1%"></div></div>
+                            <span>1%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span>نجمة واحدة</span>
+                            <div class="bar"><div class="bar-fill" style="width: 1%"></div></div>
+                            <span>1%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <a href="https://maps.app.goo.gl/1ZpPVtdSEBkmPpSaA" target="_blank" class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">أ</div>
+                        <div>
+                            <h4>أحمد الشمري</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="review-date">قبل أسبوعين</span>
+                    </div>
+                    <p>خدمة ممتازة وسائقين محترفين. الباصات نظيفة ومريحة والمواعيد دقيقة. أنصح بالتعامل معهم بشدة لمن يبحث عن رحلة عمرة مريحة وآمنة.</p>
+                    <span class="review-link"><i class="fab fa-google"></i> شاهد التقييم على خرائط جوجل</span>
+                </a>
+                <a href="https://maps.app.goo.gl/1ZpPVtdSEBkmPpSaA" target="_blank" class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ف</div>
+                        <div>
+                            <h4>فاطمة العتيبي</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="review-date">قبل شهر</span>
+                    </div>
+                    <p>مررت معهم عدة مرات والتجربة دائما ممتازة. الفنادق جيدة والأسعار مناسبة جدا مقارنة بالسوق. طاقم العمل متعاون ومتجاوب.</p>
+                    <span class="review-link"><i class="fab fa-google"></i> شاهد التقييم على خرائط جوجل</span>
+                </a>
+                <a href="https://maps.app.goo.gl/1ZpPVtdSEBkmPpSaA" target="_blank" class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">م</div>
+                        <div>
+                            <h4>محمد القحطاني</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <span class="review-date">قبل 3 أسابيع</span>
+                    </div>
+                    <p>أفضل شركة عمرة تعاملت معها. الخدمة من الباب للباب، الباصات فاخرة والفندق ممتاز. الحجز سهل عبر الواتساب والرد سريع.</p>
+                    <span class="review-link"><i class="fab fa-google"></i> شاهد التقييم على خرائط جوجل</span>
+                </a>
+                <a href="https://maps.app.goo.gl/1ZpPVtdSEBkmPpSaA" target="_blank" class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">س</div>
+                        <div>
+                            <h4>سعود الدوسري</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="review-date">قبل أسبوع</span>
+                    </div>
+                    <p>رحلتي كانت ممتازة من جميع النواحي. الباص مريح جدا والسيارة نظيفة والسائق محترف. أسعارهم تنافسية جدا مقارنة بالشركات الأخرى.</p>
+                    <span class="review-link"><i class="fab fa-google"></i> شاهد التقييم على خرائط جوجل</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buses Section -->
+    <section id="buses" class="buses">
+        <div class="container">
+            <h2 class="section-title">الباصات</h2>
+            <div class="buses-grid">
+                <div class="bus-card">
+                    <div class="bus-image">
+                        <img src="images/bus1.jpeg" alt="باص اقتصادي">
+                        <div class="bus-image-overlay">
+                            <span class="bus-badge">اقتصادي</span>
+                        </div>
+                    </div>
+                    <div class="bus-content">
+                        <div class="bus-header">
+                            <h3>الباص العادي الاقتصادي</h3>
+                        </div>
+                        <ul class="bus-features">
+                            <li><i class="fas fa-check-circle"></i> مقاعد مريحة قابلة للتعديل</li>
+                            <li><i class="fas fa-check-circle"></i> تكييف هواء مركزي</li>
+                            <li><i class="fas fa-check-circle"></i> خدمة واي فاي مجانية</li>
+                            <li><i class="fas fa-check-circle"></i> مرافق صحية مجهزة</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> استفسر الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="bus-card vip">
+                    <div class="bus-image">
+                        <img src="images/bus2.jpeg" alt="باص مميزة">
+                        <div class="bus-image-overlay vip">
+                            <span class="bus-badge vip">مميزة</span>
+                        </div>
+                    </div>
+                    <div class="bus-content">
+                        <div class="bus-header">
+                            <h3>باصات مميزة الفاخرة</h3>
+                        </div>
+                        <ul class="bus-features">
+                            <li><i class="fas fa-check-circle"></i> مقاعد فاخرة قابلة للإمالة 180°</li>
+                            <li><i class="fas fa-check-circle"></i> خدمة طعام وشراب فاخرة</li>
+                            <li><i class="fas fa-check-circle"></i> شاشات ترفيه شخصية</li>
+                            <li><i class="fas fa-check-circle"></i> خدمة كابتن شخصي</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-vip btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز مميزة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trips Section -->
+    <section id="trips" class="trips">
+        <div class="container">
+            <h2 class="section-title">الرحلات</h2>
+            <div class="trips-slider">
+                <button class="slider-btn slider-prev" id="tripsPrev">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="trips-track" id="tripsTrack">
+                    <div class="trip-card">
+                        <div class="trip-badge">الأشهر</div>
+                        <div class="trip-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3>رحلات اقتصادية</h3>
+                        <p class="trip-desc">أفضل الأسعار مع خدمات مميزة</p>
+                        <ul class="trip-features">
+                            <li><i class="fas fa-map-marker-alt"></i> مكة فقط / مكة والمدينة</li>
+                            <li><i class="fas fa-clock"></i> مواعيد يومية منتظمة</li>
+                            <li><i class="fas fa-bed"></i> إقامة في فنادق اقتصادية</li>
+                            <li><i class="fas fa-bus"></i> باصات مريحة ومكيفة</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                    <div class="trip-card vip">
+                        <div class="trip-badge vip">مميزة</div>
+                        <div class="trip-icon vip">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>رحلات مميزة الفاخرة</h3>
+                        <p class="trip-desc">رحلة فاخرة بأعلى مستوى من الرفاهية</p>
+                        <ul class="trip-features">
+                            <li><i class="fas fa-map-marker-alt"></i> مكة المكرمة</li>
+                            <li><i class="fas fa-clock"></i> أيام الاثنين والخميس</li>
+                            <li><i class="fas fa-bus"></i> باصات مميزة فاخرة</li>
+                            <li><i class="fas fa-hotel"></i> فنادق 4 - 5 نجوم</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-vip btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز مميزة
+                        </a>
+                    </div>
+                    <div class="trip-card special">
+                        <div class="trip-badge special">مخصص</div>
+                        <div class="trip-icon special">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h3>رحلات مخصصة</h3>
+                        <p class="trip-desc">برنامج حسب رغبتكم</p>
+                        <ul class="trip-features">
+                            <li><i class="fas fa-map-marker-alt"></i> مكة فقط / مكة والمدينة</li>
+                            <li><i class="fas fa-calendar-alt"></i> برنامج مخصص حسب الطلب</li>
+                            <li><i class="fas fa-clock"></i> مواعيد مرنة ومتعددة</li>
+                            <li><i class="fas fa-concierge-bell"></i> خدمات حسب الاحتياج</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                    <div class="trip-card group">
+                        <div class="trip-badge group">مجموعات</div>
+                        <div class="trip-icon group">
+                            <i class="fas fa-people-arrows"></i>
+                        </div>
+                        <h3>رحلات المجموعات</h3>
+                        <p class="trip-desc">خصم خاص للمجموعات الكبيرة</p>
+                        <ul class="trip-features">
+                            <li><i class="fas fa-users"></i> من 10 أفراد فأكثر</li>
+                            <li><i class="fas fa-percentage"></i> خصومات حسب العدد</li>
+                            <li><i class="fas fa-shuttle-van"></i> نقل خاص للمجموعة</li>
+                            <li><i class="fas fa-headset"></i> مرافق مخصص</li>
+                        </ul>
+                        <a href="https://wa.me/+966540595817" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                </div>
+                <button class="slider-btn slider-next" id="tripsNext">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="slider-dots" id="tripsDots"></div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section id="hotels" class="hotels">
+        <div class="container">
+            <h2 class="section-title">الفنادق</h2>
+            <div class="hotels-grid">
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="images/hotel-holiday-inn.jpg" alt="فندق هوليداي إن مكة">
+                        <div class="hotel-image-overlay">
+                            <span class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <span class="hotel-badge">5 نجوم</span>
+                    </div>
+                    <div class="hotel-content">
+                        <h3>هوليداي إن مكة</h3>
+                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> حي العزيزية - 4.2 كم من الحرم</p>
+                        <div class="hotel-amenities">
+                            <span><i class="fas fa-shuttle-van"></i> نقل مجاني للحرم</span>
+                            <span><i class="fas fa-swimming-pool"></i> مسبحان داخليان</span>
+                            <span><i class="fas fa-utensils"></i> 3 مطاعم</span>
+                        </div>
+                        <a href="https://wa.me/+966540595817" class="btn btn-outline btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="images/hotel-concorde.jpg" alt="فندق كونكورد مكة">
+                        <div class="hotel-image-overlay">
+                            <span class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </span>
+                        </div>
+                        <span class="hotel-badge">4 نجوم</span>
+                    </div>
+                    <div class="hotel-content">
+                        <h3>كونكورد مكة</h3>
+                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> العزيزية - 4.5 كم من الحرم</p>
+                        <div class="hotel-amenities">
+                            <span><i class="fas fa-shuttle-van"></i> نقل مجاني للحرم</span>
+                            <span><i class="fas fa-concierge-bell"></i> قاعات مؤتمرات</span>
+                            <span><i class="fas fa-utensils"></i> مطعم وبوفيه</span>
+                        </div>
+                        <a href="https://wa.me/+966540595817" class="btn btn-outline btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="images/hotel-makarem.jpg" alt="فندق مكارم منى">
+                        <div class="hotel-image-overlay">
+                            <span class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </span>
+                        </div>
+                        <span class="hotel-badge">مميز</span>
+                    </div>
+                    <div class="hotel-content">
+                        <h3>مكارم منى</h3>
+                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> منى - 12 دقيقة من الحرم</p>
+                        <div class="hotel-amenities">
+                            <span><i class="fas fa-shuttle-van"></i> نقل مجاني 24 ساعة</span>
+                            <span><i class="fas fa-parking"></i> موقف مجاني</span>
+                            <span><i class="fas fa-utensils"></i> بوفيه إفطار</span>
+                        </div>
+                        <a href="https://wa.me/+966540595817" class="btn btn-outline btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="images/hotel-voco.jpg" alt="فندق فوكو مكة">
+                        <div class="hotel-image-overlay">
+                            <span class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <span class="hotel-badge">5 نجوم</span>
+                    </div>
+                    <div class="hotel-content">
+                        <h3>فوكو مكة (voco)</h3>
+                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> المسفلة - 1.5 كم من الحرم</p>
+                        <div class="hotel-amenities">
+                            <span><i class="fas fa-shuttle-van"></i> نقل مجاني 24 ساعة</span>
+                            <span><i class="fas fa-store"></i> مول تسوقي</span>
+                            <span><i class="fas fa-utensils"></i> 4 مطاعم</span>
+                        </div>
+                        <a href="https://wa.me/+966540595817" class="btn btn-outline btn-full">
+                            <i class="fab fa-whatsapp"></i> احجز الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/about.jpg" alt="صفوة المعتمرين">
+                </div>
+                <div class="about-text">
+                    <h2>صفوة المعتمرين</h2>
+                    <p>صفوة المعتمرين تبرز بالالتزام بتقديم خدمات عالية الجودة والاعتناء بتفاصيل الرحلة. يُوفِّر الموقع وسائل فعّالة للتواصل، مما يسهم في تقديم الدعم والمساعدة للزوار خلال مختلف مراحل رحلتهم الدينية باتجاه بيت الله الحرام في المملكة العربية السعودية.</p>
+                    <a href="https://wa.me/+966540595817" class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        تواصل معنا عبر واتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <h3>رحلات عمرة</h3>
+                    <p>رحلات عمرة شاملة بأفضل الخدمات</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>حجز فنادق</h3>
+                    <p>حجز فنادق قريبة من الحرم الشريف</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bus-alt"></i>
+                    </div>
+                    <h3>حجز باصات</h3>
+                    <p>نقل مريح وآمن بأحدث الباصات</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>رحلات خاصة</h3>
+                    <p>رحلات مخصصة حسب احتياجاتكم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Gallery -->
+    <section class="bus-gallery">
+        <div class="container">
+            <h2 class="section-title">معرض صور الباصات</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/bus-gallery1.jpg" alt="صورة باص 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/bus-gallery2.jpg" alt="صورة باص 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/bus-gallery3.jpg" alt="صورة باص 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/bus-gallery4.jpg" alt="صورة باص 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/bus-gallery5.jpg" alt="صورة باص 5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotel Gallery -->
+    <section class="hotel-gallery">
+        <div class="container">
+            <h2 class="section-title">معرض صور الفنادق</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery1.jpeg" alt="صورة فندق 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery2.jpeg" alt="صورة فندق 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery3.jpeg" alt="صورة فندق 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery4.jpeg" alt="صورة فندق 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery5.jpeg" alt="صورة فندق 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery6.jpeg" alt="صورة فندق 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery7.jpeg" alt="صورة فندق 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery8.jpeg" alt="صورة فندق 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery9.jpeg" alt="صورة فندق 9">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery10.jpeg" alt="صورة فندق 10">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery11.jpeg" alt="صورة فندق 11">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery12.jpeg" alt="صورة فندق 12">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/hotel-gallery13.jpeg" alt="صورة فندق 13">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>صفوة المعتمرين</h3>
+                    <p>نحن نقدم أفضل خدمات العمرة والزيارة بأعلى مستوى من الجودة والاحترافية</p>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-phone"></i> 0540595817</p>
+                    <p><i class="fas fa-phone"></i> 0568407666</p>
+                    <p><i class="fab fa-whatsapp"></i> 0540595817</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 صفوة المعتمرين. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
